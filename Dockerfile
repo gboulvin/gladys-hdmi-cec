@@ -11,7 +11,8 @@
 FROM node:24-alpine
 
 # dumb-init: handles signals (SIGTERM) correctly for a graceful shutdown.
-RUN apk add --no-cache dumb-init
+# libcec provides cec-client, the HDMI-CEC driver the integration runs.
+RUN apk add --no-cache dumb-init libcec
 
 WORKDIR /app
 
