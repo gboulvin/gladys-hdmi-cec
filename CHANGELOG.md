@@ -12,6 +12,11 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the HDMI-CEC integration, created from the Gladys JavaScript template.
+- First version of the HDMI-CEC integration, created from the Gladys JavaScript template: TV and audio-system devices (power, volume and menu buttons) driven through `cec-client`, the `power_changed` scene trigger, the `send_key`, `set_power` and `select_source` scene actions, the HDMI-CEC remote dashboard widget and the `test_cec` configuration action.
+- English, French, German and Spanish manifest texts, documentation and cover image.
+
+### Removed
+
+- The template demo devices (weather station, switch, light, plug, motion sensor, camera) and their scene entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hdmi-cec/commits/main

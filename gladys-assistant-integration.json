@@ -4,78 +4,122 @@
   "name": "HDMI-CEC",
   "description": {
     "en": "Control TVs and amplifiers over HDMI-CEC: power, source, volume, keys",
-    "fr": "Intégration HDMI-CEC pour Gladys Assistant.",
-    "de": "HDMI-CEC-Integration für Gladys Assistant.",
-    "es": "Integración de HDMI-CEC para Gladys Assistant."
+    "fr": "Pilotez TV et amplis en HDMI-CEC : alimentation, source, volume, touches",
+    "de": "TV und Verstärker per HDMI-CEC steuern: Strom, Quelle, Lautstärke, Tasten",
+    "es": "Controla TV y amplificadores por HDMI-CEC: encendido, fuente, volumen, teclas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-hdmi-cec:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hdmi-cec/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The container must reach a CEC adapter (for example /dev/cec0 on a Raspberry Pi, or a Pulse-Eight USB adapter) wired to an HDMI port of your TV. Enable HDMI-CEC in the TV settings.",
+        "fr": "Le conteneur doit accéder à un adaptateur CEC (par exemple /dev/cec0 sur Raspberry Pi, ou un adaptateur USB Pulse-Eight) relié à un port HDMI du téléviseur. Activez HDMI-CEC dans les réglages du téléviseur.",
+        "de": "Der Container muss einen CEC-Adapter erreichen (z. B. /dev/cec0 am Raspberry Pi oder ein Pulse-Eight-USB-Adapter), der an einen HDMI-Anschluss des Fernsehers angeschlossen ist. Aktivieren Sie HDMI-CEC in den Einstellungen des Fernsehers.",
+        "es": "El contenedor debe acceder a un adaptador CEC (por ejemplo /dev/cec0 en una Raspberry Pi, o un adaptador USB Pulse-Eight) conectado a un puerto HDMI del televisor. Active HDMI-CEC en los ajustes del televisor."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/hdmi_cec/",
+          "label": {
+            "en": "HDMI-CEC in Home Assistant",
+            "fr": "HDMI-CEC dans Home Assistant",
+            "de": "HDMI-CEC in Home Assistant",
+            "es": "HDMI-CEC en Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "adapter",
+      "type": "string",
+      "label": {
+        "en": "CEC adapter",
+        "fr": "Adaptateur CEC",
+        "de": "CEC-Adapter",
+        "es": "Adaptador CEC"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Device path given to cec-client, e.g. /dev/cec0. Leave empty to auto-detect.",
+        "fr": "Chemin transmis à cec-client, ex. /dev/cec0. Laisser vide pour la détection automatique.",
+        "de": "Pfad für cec-client, z. B. /dev/cec0. Leer lassen für automatische Erkennung.",
+        "es": "Ruta que se pasa a cec-client, p. ej. /dev/cec0. Vacío para detección automática."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "e.g. /dev/cec0",
+        "fr": "ex. /dev/cec0",
+        "de": "z. B. /dev/cec0",
+        "es": "p. ej. /dev/cec0"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
+    },
+    {
+      "key": "tv_address",
+      "type": "number",
+      "label": {
+        "en": "TV logical address",
+        "fr": "Adresse logique du téléviseur",
+        "de": "Logische Adresse des Fernsehers",
+        "es": "Dirección lógica del televisor"
+      },
+      "description": {
+        "en": "CEC logical address of the TV (0 in nearly all cases).",
+        "fr": "Adresse logique CEC du téléviseur (0 dans presque tous les cas).",
+        "de": "Logische CEC-Adresse des Fernsehers (fast immer 0).",
+        "es": "Dirección lógica CEC del televisor (0 en casi todos los casos)."
+      },
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "max": 14
+    },
+    {
+      "key": "audio_address",
+      "type": "number",
+      "label": {
+        "en": "Audio system logical address",
+        "fr": "Adresse logique du système audio",
+        "de": "Logische Adresse des Audiosystems",
+        "es": "Dirección lógica del sistema de audio"
+      },
+      "description": {
+        "en": "CEC logical address of the amplifier or soundbar (5 in nearly all cases).",
+        "fr": "Adresse logique CEC de l'ampli ou de la barre de son (5 dans presque tous les cas).",
+        "de": "Logische CEC-Adresse des Verstärkers oder der Soundbar (fast immer 5).",
+        "es": "Dirección lógica CEC del amplificador o la barra de sonido (5 en casi todos los casos)."
+      },
+      "required": false,
+      "default": 5,
+      "min": 0,
+      "max": 14
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the power status is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état d'alimentation, en secondes (une minute minimum).",
+        "de": "Wie oft der Stromstatus gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del estado de encendido, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +129,433 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_cec",
+      "label": {
+        "en": "Test the HDMI-CEC bus",
+        "fr": "Tester le bus HDMI-CEC",
+        "de": "HDMI-CEC-Bus testen",
+        "es": "Probar el bus HDMI-CEC"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_changed",
+      "label": {
+        "en": "Power changed",
+        "fr": "Alimentation modifiée",
+        "de": "Stromstatus geändert",
+        "es": "Encendido modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A TV or amplifier was seen turning on or going to standby.",
+        "fr": "Un téléviseur ou un ampli a été vu s'allumer ou passer en veille.",
+        "de": "Ein Fernseher oder Verstärker wurde ein- oder ausgeschaltet gesehen.",
+        "es": "Se ha visto un televisor o amplificador encenderse o pasar a espera."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "En veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state (on or standby)",
+            "fr": "Nouvel état (on ou standby)",
+            "de": "Neuer Zustand (on oder standby)",
+            "es": "Nuevo estado (on o standby)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "send_key",
+      "label": {
+        "en": "Press a remote key",
+        "fr": "Appuyer sur une touche de télécommande",
+        "de": "Fernbedienungstaste drücken",
+        "es": "Pulsar una tecla del mando"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Send a remote-control key to the TV or the audio system.",
+        "fr": "Envoie une touche de télécommande au téléviseur ou au système audio.",
+        "de": "Sendet eine Fernbedienungstaste an Fernseher oder Audiosystem.",
+        "es": "Envía una tecla del mando al televisor o al sistema de audio."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
+        },
+        {
+          "key": "key",
+          "type": "select",
+          "label": {
+            "en": "Key",
+            "fr": "Touche",
+            "de": "Taste",
+            "es": "Tecla"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "select",
+              "label": {
+                "en": "Select / OK",
+                "fr": "Sélectionner / OK",
+                "de": "Auswählen / OK",
+                "es": "Seleccionar / OK"
+              }
+            },
+            {
+              "value": "up",
+              "label": {
+                "en": "Up",
+                "fr": "Haut",
+                "de": "Hoch",
+                "es": "Arriba"
+              }
+            },
+            {
+              "value": "down",
+              "label": {
+                "en": "Down",
+                "fr": "Bas",
+                "de": "Runter",
+                "es": "Abajo"
+              }
+            },
+            {
+              "value": "left",
+              "label": {
+                "en": "Left",
+                "fr": "Gauche",
+                "de": "Links",
+                "es": "Izquierda"
+              }
+            },
+            {
+              "value": "right",
+              "label": {
+                "en": "Right",
+                "fr": "Droite",
+                "de": "Rechts",
+                "es": "Derecha"
+              }
+            },
+            {
+              "value": "menu",
+              "label": {
+                "en": "Menu",
+                "fr": "Menu",
+                "de": "Menü",
+                "es": "Menú"
+              }
+            },
+            {
+              "value": "exit",
+              "label": {
+                "en": "Exit",
+                "fr": "Quitter",
+                "de": "Beenden",
+                "es": "Salir"
+              }
+            },
+            {
+              "value": "volume_up",
+              "label": {
+                "en": "Volume up",
+                "fr": "Volume +",
+                "de": "Lauter",
+                "es": "Subir volumen"
+              }
+            },
+            {
+              "value": "volume_down",
+              "label": {
+                "en": "Volume down",
+                "fr": "Volume -",
+                "de": "Leiser",
+                "es": "Bajar volumen"
+              }
+            },
+            {
+              "value": "mute",
+              "label": {
+                "en": "Mute",
+                "fr": "Muet",
+                "de": "Stumm",
+                "es": "Silenciar"
+              }
+            },
+            {
+              "value": "play",
+              "label": {
+                "en": "Play",
+                "fr": "Lecture",
+                "de": "Wiedergabe",
+                "es": "Reproducir"
+              }
+            },
+            {
+              "value": "stop",
+              "label": {
+                "en": "Stop",
+                "fr": "Arrêt",
+                "de": "Stopp",
+                "es": "Detener"
+              }
+            },
+            {
+              "value": "pause",
+              "label": {
+                "en": "Pause",
+                "fr": "Pause",
+                "de": "Pause",
+                "es": "Pausa"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Key sent",
+            "fr": "Touche envoyée",
+            "de": "Taste gesendet",
+            "es": "Tecla enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_power",
+      "label": {
+        "en": "Turn on or put on standby",
+        "fr": "Allumer ou mettre en veille",
+        "de": "Ein- oder ausschalten",
+        "es": "Encender o poner en espera"
+      },
+      "description": {
+        "en": "Turn the TV or the audio system on, or put it on standby.",
+        "fr": "Allume le téléviseur ou le système audio, ou le met en veille.",
+        "de": "Schaltet Fernseher oder Audiosystem ein oder in den Standby.",
+        "es": "Enciende el televisor o el sistema de audio, o lo pone en espera."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "En veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "select_source",
+      "label": {
+        "en": "Switch the TV input",
+        "fr": "Changer l'entrée du téléviseur",
+        "de": "Fernseher-Eingang wechseln",
+        "es": "Cambiar la entrada del televisor"
+      },
+      "description": {
+        "en": "Make the TV show an HDMI input.",
+        "fr": "Fait afficher une entrée HDMI au téléviseur.",
+        "de": "Lässt den Fernseher einen HDMI-Eingang anzeigen.",
+        "es": "Hace que el televisor muestre una entrada HDMI."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "port",
+          "type": "select",
+          "label": {
+            "en": "HDMI input",
+            "fr": "Entrée HDMI",
+            "de": "HDMI-Eingang",
+            "es": "Entrada HDMI"
+          },
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "HDMI 1",
+                "fr": "HDMI 1",
+                "de": "HDMI 1",
+                "es": "HDMI 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "HDMI 2",
+                "fr": "HDMI 2",
+                "de": "HDMI 2",
+                "es": "HDMI 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "HDMI 3",
+                "fr": "HDMI 3",
+                "de": "HDMI 3",
+                "es": "HDMI 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "HDMI 4",
+                "fr": "HDMI 4",
+                "de": "HDMI 4",
+                "es": "HDMI 4"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "cec_remote",
+      "label": {
+        "en": "HDMI-CEC remote",
+        "fr": "Télécommande HDMI-CEC",
+        "de": "HDMI-CEC-Fernbedienung",
+        "es": "Mando HDMI-CEC"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "TV and audio power, with power and volume shortcuts.",
+        "fr": "Alimentation TV et audio, avec raccourcis marche et volume.",
+        "de": "Strom von TV und Audio, mit Ein/Aus- und Lautstärketasten.",
+        "es": "Encendido de TV y audio, con atajos de energía y volumen."
+      },
+      "icon": "tv",
+      "action_timeout_seconds": 20
     }
   ]
 }
